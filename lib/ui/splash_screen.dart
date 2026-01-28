@@ -27,17 +27,25 @@ class _SplashScreenState extends State<SplashScreen> {
           children: [
             Container(
               width: .infinity,
-              decoration: BoxDecoration(color: Colors.white),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(
+                  bottom: Radius.circular(28),
+                ),
+              ),
               padding: EdgeInsets.all(20.0),
               child: Column(
                 crossAxisAlignment: .start,
                 children: [
                   Text("Find Your", style: TextStyle(fontSize: 25)),
+                  SizedBox(height: 5),
 
                   Text(
                     "Inspiration",
                     style: TextStyle(color: Colors.black, fontSize: 44),
                   ),
+                  SizedBox(height: 20),
+
                   Container(
                     padding: EdgeInsets.all(5),
                     decoration: BoxDecoration(
@@ -47,16 +55,50 @@ class _SplashScreenState extends State<SplashScreen> {
                     child: TextFormField(
                       decoration: InputDecoration(
                         border: InputBorder.none,
-                        prefixIcon: Icon(Icons.search,color: Colors.black87,),
+                        prefixIcon: Icon(Icons.search, color: Colors.black87),
                         hintText: "Search You're looking for",
-                        hintStyle: TextStyle(color: Colors.grey,fontSize: 15),
+                        hintStyle: TextStyle(color: Colors.grey, fontSize: 15),
                       ),
                     ),
-                  )
+                  ),
+                  SizedBox(height: 10),
+                ],
+              ),
+            ),
+            SizedBox(height: 20),
+            Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Column(
+                crossAxisAlignment: .start,
+                children: [
+                  Text(
+                    "Promo Tody",
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 15),
+                  Container(
+                    height: 200,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: [promoCard("")],
+                    ),
+                  ),
                 ],
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget promoCard(image) {
+    return AspectRatio(
+      aspectRatio: 2 / 3,
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.orange,
+          borderRadius: BorderRadius.circular(20),
         ),
       ),
     );
