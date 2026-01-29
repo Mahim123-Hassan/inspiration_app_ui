@@ -80,7 +80,8 @@ class _SplashScreenState extends State<SplashScreen> {
                     height: 200,
                     child: ListView(
                       scrollDirection: Axis.horizontal,
-                      children: [promoCard("")],
+                      children: [promoCard("assets/images/ins.jpg"),
+                        promoCard("assets/images/ins2.jpg")],
                     ),
                   ),
                 ],
@@ -97,8 +98,25 @@ class _SplashScreenState extends State<SplashScreen> {
       aspectRatio: 2 / 3,
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.orange,
+          // color: Colors.orange,
           borderRadius: BorderRadius.circular(20),
+          image: DecorationImage(
+            fit: BoxFit.cover,
+            image: AssetImage(""),
+          ),
+        ),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            gradient: LinearGradient(
+              begin: Alignment.bottomRight,
+              stops: [0.2,0.9],
+              colors: [
+                Colors.black.withOpacity(.8),
+                Colors.black.withOpacity(.1),
+              ],
+            ),
+          ),
         ),
       ),
     );
