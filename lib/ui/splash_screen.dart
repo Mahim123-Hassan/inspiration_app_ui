@@ -80,8 +80,26 @@ class _SplashScreenState extends State<SplashScreen> {
                     height: 200,
                     child: ListView(
                       scrollDirection: Axis.horizontal,
-                      children: [promoCard("assets/images/ins.jpg"),
-                        promoCard("assets/images/ins2.jpg")],
+                      children: [
+                        promoCard("assets/images/ins.jpg"),
+
+                        promoCard("assets/images/ins2.jpg"),
+
+                        promoCard("assets/images/ins3.jpg"),
+
+                        promoCard("assets/images/ins4.jpg"),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  Container(
+                    height: 100,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      image: DecorationImage(
+                        fit: BoxFit.cover,
+                        image: AssetImage("assets/images/ins5.jpg"),
+                      ),
                     ),
                   ),
                 ],
@@ -95,22 +113,20 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Widget promoCard(image) {
     return AspectRatio(
-      aspectRatio: 2 / 3,
+      aspectRatio: 2.62 / 3,
       child: Container(
+        margin: EdgeInsets.only(right: 15.0),
         decoration: BoxDecoration(
           // color: Colors.orange,
           borderRadius: BorderRadius.circular(20),
-          image: DecorationImage(
-            fit: BoxFit.cover,
-            image: AssetImage(""),
-          ),
+          image: DecorationImage(fit: BoxFit.cover, image: AssetImage(image)),
         ),
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
             gradient: LinearGradient(
               begin: Alignment.bottomRight,
-              stops: [0.2,0.9],
+              stops: [0.2, 0.9],
               colors: [
                 Colors.black.withOpacity(.8),
                 Colors.black.withOpacity(.1),
